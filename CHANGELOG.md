@@ -116,6 +116,10 @@ In the `rss_temple_web_app` service directory:
 - The `og:url` of the Contact, Privacy and Terms pages pointed to `/contact.html`, `/privacy.html` and `/tos.html`,
   which return 404. They now point to `/contact/`, `/privacy/` and `/tos/`.
 - The `og_image_host` prompt said the image is `og_image.png`. It's `og_image.jpg`.
+- 2.0.0 was never published to Ansible Galaxy, which still offers 1.0.3. Galaxy rejected the import because the
+  roles had no `README.md` (`No role readme found`), and the CI publish step still passed, because it ran through
+  `find -exec`, which ignores the command's exit code. Each role now has a README, and a failed publish or import
+  fails the CI job.
 
 ## [2.0.0]
 
