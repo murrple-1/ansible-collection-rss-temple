@@ -71,7 +71,9 @@ tags it checks that the tag equals `version` in `galaxy.yml`, then builds and pu
 - Read, print or commit anything in `playbooks/_credentials/`, `*.password` or `*.django_secret` files, or a
   generated `.env`. They hold live secrets.
 - Put a real secret in a default or a prompt default. Use `__rand__` or leave it empty.
-- Create git tags or bump `galaxy.yml` `version` unless asked. A tag publishes to Ansible Galaxy.
+- Create git tags or bump `galaxy.yml` `version` unless asked. A tag publishes to Ansible Galaxy. To make a
+  release, use the `release` skill (`.claude/skills/release/SKILL.md`). It creates the tag only after the user
+  approves.
 
 ## Security notes
 

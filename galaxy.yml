@@ -67,4 +67,5 @@ build_ignore: [
   '*.django_secret',
   'AGENTS.md',
   'CLAUDE.md',
+  '.claude',
 ]
