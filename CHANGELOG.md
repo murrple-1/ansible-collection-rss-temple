@@ -6,7 +6,12 @@ All notable changes to the `murrple_1.rss_temple` collection. The format is base
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-02
+
 ### Upgrading from 2.0.0
+
+2.0.0 never reached Ansible Galaxy, which still offers 1.0.3. If you come from 1.0.3, first follow the steps in
+"Upgrading from 1.0.3" in the 2.0.0 section of `CHANGELOG.md`, then the steps below.
 
 The playbooks don't overwrite existing config files, so on an existing server merge these into the
 `rss_temple_home` service directory by hand:
@@ -16,6 +21,9 @@ The playbooks don't overwrite existing config files, so on an existing server me
 - **`Caddyfile`:** add `encode zstd gzip` and the `handle_errors 404` block.
 - **`custom_html/*.head.html`:** change the `og:url` values to `<HOST>/`, `<HOST>/contact/`, `<HOST>/privacy/` and
   `<HOST>/tos/`.
+- **`docker-compose.yml`:** take the new `init-rss_temple_home` service, and the `depends_on` that makes
+  `rss_temple_home` wait for it. Keep the service name prefix, if you set one. The service gives the `caddy_srv`
+  volume to user 1000, so that the site builder can write the built site to `/srv/`.
 
 `SITE_URL`, and the 404 page `handle_errors` serves, need an `rss_temple_home` image built from
 `rss_temple_ui` with its SEO changes. With an older image, `SITE_URL` is ignored and missing pages get Caddy's
@@ -116,6 +124,8 @@ In the `rss_temple_web_app` service directory:
 - The `og:url` of the Contact, Privacy and Terms pages pointed to `/contact.html`, `/privacy.html` and `/tos.html`,
   which return 404. They now point to `/contact/`, `/privacy/` and `/tos/`.
 - The `og_image_host` prompt said the image is `og_image.png`. It's `og_image.jpg`.
+- The home page's site builder could not write to the `caddy_srv` volume, because the volume belonged to a different
+  user. A one-shot `init-rss_temple_home` service now gives `/srv/` to user 1000 before the builder starts.
 - 2.0.0 was never published to Ansible Galaxy, which still offers 1.0.3. Galaxy rejected the import because the
   roles had no `README.md` (`No role readme found`), and the CI publish step still passed, because it ran through
   `find -exec`, which ignores the command's exit code. Each role now has a README, and a failed publish or import
@@ -253,5 +263,7 @@ Keep `rss_temple.sql` until the app is confirmed working.
 
 ## [1.0.3] - 2025-09-16
 
+[Unreleased]: https://github.com/murrple-1/ansible-collection-rss-temple/compare/3.0.0...HEAD
+[3.0.0]: https://github.com/murrple-1/ansible-collection-rss-temple/compare/2.0.0...3.0.0
 [2.0.0]: https://github.com/murrple-1/ansible-collection-rss-temple/compare/1.0.3...2.0.0
 [1.0.3]: https://github.com/murrple-1/ansible-collection-rss-temple/releases/tag/1.0.3
