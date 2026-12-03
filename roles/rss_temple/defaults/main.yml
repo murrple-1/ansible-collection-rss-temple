@@ -68,3 +68,8 @@ rss_temple__valkey_appendonly: true
 # Have Gunicorn load the app once and fork its workers from it (`preload_app`), so they share its memory. With it,
 # `kill -HUP` no longer reloads code; restart the container instead
 rss_temple__gunicorn_preload_app: true
+
+# Seconds a Gunicorn worker may go silent before the master restarts it. With the `gthread` workers used here, this
+# catches a hung worker process, not one slow request. Keep it above the backend's `APP_QUERY_STATEMENT_TIMEOUT_MS`
+# (10 seconds by default), which limits the SQL of the query endpoints
+rss_temple__gunicorn_timeout: 30

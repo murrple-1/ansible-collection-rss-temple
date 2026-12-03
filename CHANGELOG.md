@@ -6,6 +6,17 @@ All notable changes to the `murrple_1.rss_temple` collection. The format is base
 
 ## [Unreleased]
 
+### Upgrading from 3.0.0
+
+- **`gunicorn.conf.py` (optional):** the playbooks don't overwrite an existing `overrides/gunicorn.conf.py`. To
+  pick up the new setting on an existing server, add `timeout = 30` to it by hand. This is Gunicorn's default, so
+  leaving it out changes nothing.
+
+### Added
+
+- `rss_temple__gunicorn_timeout` (default `30`) sets Gunicorn's worker `timeout` in `gunicorn.conf.py`. Keep it
+  above the backend's `APP_QUERY_STATEMENT_TIMEOUT_MS`.
+
 ## [3.0.0] - 2026-12-02
 
 ### Upgrading from 2.0.0

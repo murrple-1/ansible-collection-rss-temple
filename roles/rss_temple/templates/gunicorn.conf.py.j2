@@ -3,6 +3,7 @@ workers = {{ rss_temple__gunicorn_workers | int }}
 threads = {{ rss_temple__gunicorn_threads | int }}
 capture_output = True
 accesslog = "-"
+timeout = {{ rss_temple__gunicorn_timeout | int }}
 {% if rss_temple__gunicorn_preload_app | bool %}
 
 # Load the app once in the master and fork, so workers share its memory. `kill -HUP` then no longer picks up new
